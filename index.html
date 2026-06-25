@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gurasis Kaur</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-snap-type:y mandatory}
+:root{
+  --bg:#04070F;--s1:#070C18;--s2:#0A1122;
+  --border:rgba(255,255,255,0.055);--border2:rgba(255,255,255,0.09);
+  --blue:#2563EB;--blue-l:#3B82F6;--purple:#7C3AED;
+  --green:#00C97A;--red:#F43F5E;--gold:#F0B429;
+  --text:#EDF2F7;--muted:#4A5870;--dim:#0E1828;
+}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;overflow-x:hidden}
+
+/* GRID BG */
+.grid-bg{position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:
+    linear-gradient(rgba(37,99,235,0.04) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(37,99,235,0.04) 1px,transparent 1px);
+  background-size:48px 48px}
+
+/* CANVAS */
+#cv{position:fixed;inset:0;pointer-events:none;z-index:1}
+
+/* FLOATING NUMBERS */
+.floaters{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.fl{position:absolute;font-family:'JetBrains Mono',monospace;font-size:.65rem;animation:floatup linear infinite;opacity:0}
+@keyframes floatup{0%{opacity:0;transform:translateY(0)}10%{opacity:.35}90%{opacity:.2}100%{opacity:0;transform:translateY(-100vh)}}
+
+/* NAV PILL */
+nav{position:fixed;top:24px;left:50%;transform:translateX(-50%);z-index:300;
+  background:rgba(7,12,24,0.85);backdrop-filter:blur(24px);
+  border:1px solid var(--border2);border-radius:40px;
+  padding:8px 8px 8px 20px;
+  display:flex;align-items:center;gap:4px;
+  box-shadow:0 8px 32px rgba(0,0,0,.4)}
+.nav-id{font-family:'Syne',sans-serif;font-weight:800;font-size:.9rem;color:var(--text);padding-right:12px;border-right:1px solid var(--border);margin-right:4px}
+.nav-id em{color:var(--blue-l);font-style:normal}
+.nav-links{display:flex;gap:2px}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:.72rem;font-weight:500;padding:7px 16px;border-radius:30px;transition:all .2s;white-space:nowrap}
+.nav-links a:hover{color:var(--text);background:rgba(255,255,255,.05)}
+.nav-links a.active{color:#fff;background:var(--blue)}
+
+/* SECTIONS — full page scroll */
+.page{position:relative;z-index:2;min-height:100vh;display:flex;flex-direction:column;justify-content:center;scroll-snap-align:start;padding:80px 0}
+.inner{max-width:1100px;margin:0 auto;padding:0 52px;width:100%}
+
+/* ── COVER ── */
+#cover{position:relative;overflow:hidden}
+.cover-charts{position:absolute;inset:0;pointer-events:none;z-index:1}
+.cover-content{position:relative;z-index:2;text-align:center;display:flex;flex-direction:column;align-items:center}
+.cv-chip{font-family:'JetBrains Mono',monospace;font-size:.6rem;color:var(--blue-l);background:rgba(37,99,235,.08);border:1px solid rgba(37,99,235,.2);padding:5px 16px;border-radius:20px;letter-spacing:.12em;margin-bottom:28px;display:inline-block}
+.cv-name{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(4rem,9vw,8rem);line-height:.88;letter-spacing:-.04em;margin-bottom:24px}
+.cv-name .n1{display:block;background:linear-gradient(135deg,#fff,#94A3B8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.cv-name .n2{display:block;background:linear-gradient(135deg,var(--blue-l),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.cv-tag{font-size:1rem;color:var(--muted);font-weight:300;margin-bottom:40px;max-width:480px;text-align:center;line-height:1.6}
+.cv-tag strong{color:#94A3B8;font-weight:500}
+.cv-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:60px}
+.bp{background:linear-gradient(135deg,var(--blue),var(--blue-l));color:#fff;padding:12px 26px;border-radius:8px;font-size:.78rem;font-weight:600;text-decoration:none;transition:all .2s;box-shadow:0 0 24px rgba(37,99,235,.3)}
+.bp:hover{transform:translateY(-2px);box-shadow:0 0 36px rgba(37,99,235,.45)}
+.bg2{color:var(--muted);padding:12px 26px;border:1px solid var(--border2);border-radius:8px;font-size:.78rem;font-weight:500;text-decoration:none;transition:all .2s}
+.bg2:hover{color:var(--text);border-color:rgba(255,255,255,.2)}
+.cv-meta{display:flex;gap:48px;justify-content:center}
+.cm{text-align:center}
+.cm-n{font-family:'Syne',sans-serif;font-weight:800;font-size:2rem;color:var(--text)}
+.cm-n span{color:var(--blue-l)}
+.cm-l{font-size:.62rem;color:var(--muted);letter-spacing:.05em;margin-top:2px}
+.scroll-hint{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);font-family:'JetBrains Mono',monospace;font-size:.58rem;color:var(--muted);letter-spacing:.12em;display:flex;flex-direction:column;align-items:center;gap:6px;animation:bob 2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-5px)}}
+.scroll-arrow{width:1px;height:24px;background:linear-gradient(to bottom,var(--muted),transparent)}
+
+/* SECTION LABELS */
+.se{font-family:'JetBrains Mono',monospace;font-size:.58rem;color:var(--blue-l);letter-spacing:.2em;text-transform:uppercase;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.se::after{content:'';width:32px;height:1px;background:var(--border2)}
+.st{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(2rem,3.5vw,2.8rem);letter-spacing:-.025em;line-height:1.06;margin-bottom:48px}
+.div{height:1px;background:var(--border)}
+
+/* ABOUT */
+.ag{display:grid;grid-template-columns:1.1fr 1fr;gap:60px;align-items:start}
+.ap{font-size:.875rem;color:var(--muted);line-height:1.88;margin-bottom:16px}
+.ap strong{color:#94A3B8;font-weight:500}
+.a-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ast{background:var(--s1);border:1px solid var(--border);border-radius:12px;padding:20px;transition:all .2s;position:relative;overflow:hidden}
+.ast::after{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--blue-l),transparent);opacity:0;transition:opacity .2s}
+.ast:hover{border-color:rgba(59,130,246,.3)}.ast:hover::after{opacity:1}
+.an{font-family:'Syne',sans-serif;font-size:1.7rem;font-weight:800;color:var(--blue-l);line-height:1;margin-bottom:4px}
+.al{font-size:.65rem;color:var(--muted);line-height:1.45}
+
+/* FOMO PAGE */
+.fomo-page-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.fomo-left{}
+.fomo-right{display:flex;flex-direction:column;gap:12px}
+.fomo-score-card{background:var(--s1);border:1px solid rgba(240,180,41,.2);border-radius:16px;padding:28px;position:relative;overflow:hidden}
+.fomo-score-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--green),var(--gold),var(--red))}
+.fsc-label{font-family:'JetBrains Mono',monospace;font-size:.58rem;color:var(--muted);letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px}
+.fsc-num{font-family:'Syne',sans-serif;font-weight:900;font-size:4rem;color:var(--gold);line-height:1;margin-bottom:4px}
+.fsc-sub{font-size:.68rem;color:var(--muted);margin-bottom:14px}
+.fsc-bar{height:5px;background:var(--dim);border-radius:3px;overflow:hidden;margin-bottom:8px}
+.fsc-fill{height:100%;background:linear-gradient(90deg,var(--green),var(--gold) 57%,var(--red));border-radius:3px}
+.fsc-lbls{display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:.5rem;color:var(--muted)}
+.event-table{background:var(--s1);border:1px solid var(--border);border-radius:14px;overflow:hidden}
+.et-head{display:grid;grid-template-columns:1fr auto;padding:10px 18px;background:var(--s2);border-bottom:1px solid var(--border);font-family:'JetBrains Mono',monospace;font-size:.58rem;color:var(--muted);letter-spacing:.1em;text-transform:uppercase}
+.et-row{display:grid;grid-template-columns:1fr auto auto;align-items:center;padding:10px 18px;border-bottom:1px solid var(--border);transition:background .15s}
+.et-row:last-child{border-bottom:none}
+.et-row:hover{background:var(--s2)}
+.et-event{font-size:.75rem;color:var(--text);font-weight:500}
+.et-bias{font-size:.62rem;color:var(--muted);margin-top:1px}
+.et-score{font-family:'JetBrains Mono',monospace;font-size:.82rem;font-weight:700;min-width:36px;text-align:right}
+.fomo-desc p{font-size:.875rem;color:var(--muted);line-height:1.85;margin-bottom:16px}
+.fomo-desc p strong{color:#94A3B8;font-weight:500}
+.fomo-tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:20px}
+.ftag{font-size:.65rem;color:var(--muted);background:rgba(255,255,255,.025);border:1px solid var(--border);padding:3px 10px;border-radius:4px}
+.fomo-links{display:flex;gap:12px}
+.fl-btn{padding:10px 20px;border-radius:8px;font-size:.75rem;font-weight:600;text-decoration:none;transition:all .2s}
+.fl-btn.primary{background:var(--blue);color:#fff}
+.fl-btn.primary:hover{background:#1D4ED8;transform:translateY(-1px)}
+.fl-btn.ghost{border:1px solid var(--border2);color:var(--muted)}
+.fl-btn.ghost:hover{color:var(--text);border-color:rgba(255,255,255,.2)}
+
+/* EXP */
+.el{display:flex;flex-direction:column;gap:10px}
+.ec{background:var(--s1);border:1px solid var(--border);border-radius:14px;padding:22px 26px;display:grid;grid-template-columns:56px 1fr auto;gap:18px;align-items:start;transition:all .22s}
+.ec:hover{border-color:rgba(37,99,235,.3);background:var(--s2);transform:translateX(5px)}
+.elogo{width:48px;height:48px;border-radius:11px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:1.3rem;border:1px solid var(--border)}
+
+/* Logo colors */
+.logo-bmo{background:linear-gradient(135deg,#003087,#0047BB)}
+.logo-hav{background:linear-gradient(135deg,#1a1a2e,#e94560)}
+.logo-rem{background:linear-gradient(135deg,#0f3460,#16213e)}
+.logo-gb{background:linear-gradient(135deg,#1a472a,#2d6a4f)}
+
+.er{font-family:'Syne',sans-serif;font-weight:700;font-size:.88rem;color:var(--text);margin-bottom:2px}
+.eco{font-size:.72rem;color:var(--blue-l);font-weight:500;margin-bottom:10px}
+.ebs{display:flex;flex-direction:column;gap:5px}
+.eb{font-size:.75rem;color:var(--muted);line-height:1.55;display:flex;gap:8px;align-items:flex-start}
+.eb::before{content:'›';color:var(--blue-l);flex-shrink:0;font-size:.85rem}
+.ed{font-family:'JetBrains Mono',monospace;font-size:.6rem;color:var(--muted);white-space:nowrap;padding-top:3px}
+
+/* SKILLS */
+.sg{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.sk{background:var(--s1);border:1px solid var(--border);border-radius:12px;padding:20px}
+.skt{font-family:'Syne',sans-serif;font-weight:700;font-size:.78rem;color:var(--text);margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--border)}
+.skp{display:flex;flex-wrap:wrap;gap:5px}
+.sp{font-size:.63rem;color:var(--muted);background:rgba(255,255,255,.02);border:1px solid var(--border);padding:3px 9px;border-radius:4px;transition:all .14s;cursor:default}
+.sp:hover{color:var(--blue-l);border-color:rgba(37,99,235,.28)}
+
+/* CONTACT */
+.cg{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.cp{font-size:.875rem;color:var(--muted);line-height:1.88}
+.cp strong{color:#94A3B8;font-weight:500}
+.cl{display:flex;flex-direction:column;gap:8px}
+.ca{display:flex;align-items:center;gap:12px;padding:13px 16px;background:var(--s1);border:1px solid var(--border);border-radius:9px;text-decoration:none;color:var(--muted);font-size:.78rem;transition:all .2s}
+.ca:hover{color:var(--text);border-color:rgba(37,99,235,.3);transform:translateX(4px)}
+.ci{width:28px;height:28px;background:rgba(37,99,235,.08);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:.72rem;flex-shrink:0;color:var(--blue-l)}
+
+/* FOOTER */
+footer{position:relative;z-index:2;border-top:1px solid var(--border);padding:24px 52px;max-width:1100px;margin:0 auto;display:flex;justify-content:space-between;align-items:center}
+.ft{font-family:'JetBrains Mono',monospace;font-size:.58rem;color:var(--muted)}
+.ft em{color:var(--blue-l);font-style:normal}
+
+/* REVEAL */
+.rv{opacity:0;transform:translateY(16px);transition:opacity .5s ease,transform .5s ease}
+.rv.on{opacity:1;transform:none}
+
+/* score colors */
+.s100{color:#F43F5E}.s90{color:#FB923C}.s80{color:#F59E0B}.s70{color:#FBBF24}.s60{color:#A3E635}.s50{color:#34D399}
+</style>
+</head>
+<body>
+
+<div class="grid-bg"></div>
+<canvas id="cv"></canvas>
+<div class="floaters" id="fl"></div>
+
+<!-- NAV PILL -->
+<nav>
+  <div class="nav-id">GK<em>.</em></div>
+  <div class="nav-links">
+    <a href="#cover">Home</a>
+    <a href="#about">About</a>
+    <a href="#fomo">FOMO Index</a>
+    <a href="#experience">Experience</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- ═══ PAGE 1: COVER ═══ -->
+<div class="page" id="cover" style="padding:0">
+  <canvas id="candles" style="position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.18"></canvas>
+  <div style="position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse 80% 60% at 50% 50%,rgba(37,99,235,.08),transparent)"></div>
+  <div class="cover-content inner" style="padding-top:100px;padding-bottom:80px">
+    <div class="cv-chip">Financial Economics & Business · University of Waterloo</div>
+    <h1 class="cv-name">
+      <span class="n1">Gurasis</span>
+      <span class="n2">Kaur.</span>
+    </h1>
+    <p class="cv-tag">Curious. Learning. <strong>Building what I can't find.</strong></p>
+    <div class="cv-btns">
+      <a href="#fomo" class="bp">FOMO Index ↗</a>
+      <a href="#experience" class="bg2">Experience</a>
+      <a href="https://github.com/gurasis-kaur" target="_blank" class="bg2">GitHub ↗</a>
+      <a href="mailto:ggurasis@uwaterloo.ca" class="bg2">Contact</a>
+    </div>
+    <div class="cv-meta">
+      <div class="cm"><div class="cm-n">2<span>+</span></div><div class="cm-l">Experiences</div></div>
+      <div class="cm"><div class="cm-n">21<span>+</span></div><div class="cm-l">Events Analyzed</div></div>
+      <div class="cm"><div class="cm-n">3<span>K+</span></div><div class="cm-l">Users Supported</div></div>
+      <div class="cm"><div class="cm-n">90<span>%</span></div><div class="cm-l">Reversion Accuracy</div></div>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <div class="scroll-arrow"></div>
+    SCROLL
+  </div>
+</div>
+
+<!-- ═══ PAGE 2: ABOUT ═══ -->
+<div class="div"></div>
+<div class="page" id="about">
+  <div class="inner">
+    <div class="se">About</div>
+    <h2 class="st rv">Here to learn everything.<br>Build anything.</h2>
+    <div class="ag">
+      <div class="rv">
+        <p class="ap">I'm a <strong>Financial Economics & Business</strong> student at the University of Waterloo. What drives me is a simple idea: <strong>finance is not just about numbers — it is about understanding the story behind them.</strong> Why do markets behave irrationally? How does human psychology shape capital flows? How will AI change the way we understand and interact with financial systems?</p>
+        <p class="ap">These questions led me to co-ops at <strong>BMO Financial Group</strong>, an internship at <strong>Havells India</strong>, consulting work across Kitchener-Waterloo and Panama, and ultimately to building the <strong>FOMO Index</strong> — a behavioral finance platform I could not find anywhere, so I built it myself.</p>
+        <p class="ap">I am interested in <strong>capital markets, global markets, fintech, AI in finance, strategy, and behavioral economics</strong> — anywhere the intersection of data, technology, and human behaviour creates something worth understanding.</p>
+        <p class="ap" style="color:var(--muted);font-size:.82rem">Outside of work — you will find me hunting for the best matcha in whatever city I am in, exploring new cafes, and convincing myself that one more espresso is a good idea.</p>
+      </div>
+      <div class="a-stats rv">
+        <div class="ast"><div class="an">2+</div><div class="al">Co-op & internship experiences</div></div>
+        <div class="ast"><div class="an">21+</div><div class="al">Market events analyzed</div></div>
+        <div class="ast"><div class="an">90%</div><div class="al">Loss Aversion reversion accuracy</div></div>
+        <div class="ast"><div class="an">3K+</div><div class="al">End users supported at BMO</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ PAGE 3: FOMO INDEX ═══ -->
+<div class="div"></div>
+<div class="page" id="fomo">
+  <div class="inner">
+    <div class="se">Featured Project</div>
+    <h2 class="st rv">FOMO Index —<br>Behavioral Finance Dashboard</h2>
+    <div class="fomo-page-grid rv">
+      <div class="fomo-left">
+        <div class="fomo-desc">
+          <p>A behavioral finance analytics platform measuring how much of a stock market reaction to major North American events is driven by <strong>human psychology vs fundamentals</strong>.</p>
+          <p>Applies <strong>CAR/CAAR event-study methodology</strong> — the same framework used by Goldman Sachs and RBC Capital Markets in M&A event studies — across 21+ events from 2004–2026.</p>
+          <p>Classifies 7 cognitive biases backed by <strong>Nobel Prize research</strong>. Predicts mean-reversion probability with confidence levels and full source citations.</p>
+        </div>
+        <div class="fomo-tags">
+          <span class="ftag">Python</span><span class="ftag">Streamlit</span><span class="ftag">Plotly</span><span class="ftag">yfinance</span><span class="ftag">CAR Methodology</span><span class="ftag">Prospect Theory</span><span class="ftag">MacKinlay (1997)</span>
+        </div>
+        <div class="fomo-links">
+          <a href="https://fomo-index-jhhixyfwhvhrk7vdcgrjcl.streamlit.app" target="_blank" class="fl-btn primary">Live Dashboard ↗</a>
+          <a href="https://github.com/gurasis-kaur/Fomo-index" target="_blank" class="fl-btn ghost">GitHub ↗</a>
+        </div>
+      </div>
+      <div class="fomo-right">
+        <div class="fomo-score-card">
+          <div class="fsc-label">Today's FOMO Reading · Live</div>
+          <div class="fsc-num">57</div>
+          <div class="fsc-sub" style="color:var(--gold)">▲ Moderate FOMO · Jun 23 2026</div>
+          <div class="fsc-bar"><div class="fsc-fill" style="width:57%"></div></div>
+          <div class="fsc-lbls"><span>Rational</span><span>Moderate</span><span>Extreme</span></div>
+        </div>
+        <div class="event-table">
+          <div class="et-head"><span>Event</span><span>Score</span></div>
+          <div class="et-row"><div><div class="et-event">GameStop Short Squeeze</div><div class="et-bias">FOMO · Meme/Viral · 2021</div></div><div class="et-score s100">100</div></div>
+          <div class="et-row"><div><div class="et-event">COVID Black Monday</div><div class="et-bias">Loss Aversion · Pandemic · 2020</div></div><div class="et-score s90">98</div></div>
+          <div class="et-row"><div><div class="et-event">Black Monday 2025</div><div class="et-bias">Herd Behaviour · Trade War · 2025</div></div><div class="et-score s90">91</div></div>
+          <div class="et-row"><div><div class="et-event">Liberation Day Tariffs</div><div class="et-bias">Loss Aversion · Trade War · 2025</div></div><div class="et-score s80">88</div></div>
+          <div class="et-row"><div><div class="et-event">Yen Carry Trade Unwind</div><div class="et-bias">Herd Behaviour · Technical · 2024</div></div><div class="et-score s80">85</div></div>
+          <div class="et-row"><div><div class="et-event">SVB Collapse</div><div class="et-bias">Herd Behaviour · Banking · 2023</div></div><div class="et-score s70">78</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ PAGE 4: EXPERIENCE ═══ -->
+<div class="div"></div>
+<div class="page" id="experience">
+  <div class="inner">
+    <div class="se">Experience</div>
+    <h2 class="st rv">Where I've worked.</h2>
+    <div class="el">
+      <div class="ec rv">
+        <div class="elogo" style="background:linear-gradient(135deg,#002F6C,#0047AB);font-size:.6rem;font-weight:900;color:white;font-family:Arial,sans-serif;letter-spacing:.04em;border:none">BMO</div>
+        <div>
+          <div class="er">Process & Change Management Analyst — Finance Transformation</div>
+          <div class="eco">BMO Financial Group · Co-op · Toronto, Canada</div>
+          <div class="ebs">
+            <div class="eb">Analyzed FX exposure across 5+ entities and built reporting infrastructure across 50+ finance deliverables with reconciliation controls during a live SAP S/4HANA migration</div>
+            <div class="eb">Maintained centralized project hub supporting 3,000+ end users ensuring data integrity across interconnected finance workstreams</div>
+            <div class="eb">Identified Copilot use cases reducing manual effort ~60%; presented across 3 OCM sessions to 15+ stakeholders and PMO Huddles with 50+ professionals</div>
+          </div>
+        </div>
+        <div class="ed">Jan – Apr 2026</div>
+      </div>
+      <div class="ec rv">
+        <div class="elogo logo-hav" style="font-size:.65rem;font-weight:800;color:white;font-family:'Syne',sans-serif;letter-spacing:-.02em">HAV</div>
+        <div>
+          <div class="er">Business Strategy & Analytics Intern</div>
+          <div class="eco">Havells India Ltd · Delhi, India</div>
+          <div class="ebs">
+            <div class="eb">Modeled ROI across 20+ SKUs directing ₹500K+ reallocation — 8–12% margin uplift</div>
+            <div class="eb">Designed 5-source data reconciliation tracker eliminating manual discrepancies across senior leadership reviews</div>
+            <div class="eb">Evaluated 3 international markets and benchmarked 10+ competitors for go-to-market expansion</div>
+          </div>
+        </div>
+        <div class="ed">May – Aug 2025</div>
+      </div>
+      <div class="ec rv">
+        <div class="elogo logo-rem" style="font-size:.6rem;font-weight:800;color:white;font-family:'Syne',sans-serif">REM</div>
+        <div>
+          <div class="er">Consulting Team Lead</div>
+          <div class="eco">Rem and Company · Waterloo, Canada</div>
+          <div class="ebs">
+            <div class="eb">Led vendor analysis identifying ~$200K in annual savings across 3 proposals</div>
+            <div class="eb">Built reconciliation trackers and Excel dashboards with zero-error records across every client engagement</div>
+          </div>
+        </div>
+        <div class="ed">Jan – Apr 2025</div>
+      </div>
+      <div class="ec rv">
+        <div class="elogo logo-gb">🌎</div>
+        <div>
+          <div class="er">Business Consulting Volunteer</div>
+          <div class="eco">Global Brigades · Panama</div>
+          <div class="ebs">
+            <div class="eb">Delivered pro-bono consulting to 10+ micro-entrepreneurs across language barriers; built cash flow models improving reporting accuracy ~20%</div>
+          </div>
+        </div>
+        <div class="ed">Jan – Apr 2025</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ PAGE 5: SKILLS ═══ -->
+<div class="div"></div>
+<div class="page" id="skills">
+  <div class="inner">
+    <div class="se">Skills</div>
+    <h2 class="st rv">What I work with.</h2>
+    <p style="font-size:.78rem;color:var(--muted);margin-bottom:32px;font-family:'JetBrains Mono',monospace;letter-spacing:.04em" class="rv">← Click any skill to see where I've used it</p>
+    <div class="skills-interactive rv">
+      <div class="skill-pills-wrap">
+        <div class="skill-cat-label">Finance & Markets</div>
+        <div class="skill-pills-row">
+          <span class="isp" data-skill="trade-rec">Trade Reconciliation</span>
+          <span class="isp" data-skill="fx">FX Exposure Analysis</span>
+          <span class="isp" data-skill="fin-model">Financial Modeling</span>
+          <span class="isp" data-skill="car">CAR/CAAR Methodology</span>
+          <span class="isp" data-skill="beh-fin">Behavioral Finance</span>
+          <span class="isp" data-skill="variance">Variance Analysis</span>
+          <span class="isp" data-skill="risk">Risk Analysis</span>
+          <span class="isp" data-skill="cap-alloc">Capital Allocation</span>
+          <span class="isp" data-skill="bloomberg">Bloomberg Terminal</span>
+        </div>
+        <div class="skill-cat-label">Analytics & Technology</div>
+        <div class="skill-pills-row">
+          <span class="isp" data-skill="python">Python</span>
+          <span class="isp" data-skill="excel">Advanced Excel</span>
+          <span class="isp" data-skill="sql">SQL</span>
+          <span class="isp" data-skill="r">R</span>
+          <span class="isp" data-skill="powerbi">Power BI</span>
+          <span class="isp" data-skill="automate">Power Automate</span>
+          <span class="isp" data-skill="sap">SAP S/4HANA</span>
+          <span class="isp" data-skill="streamlit">Streamlit</span>
+          <span class="isp" data-skill="plotly">Plotly</span>
+          <span class="isp" data-skill="copilot">Microsoft Copilot</span>
+        </div>
+        <div class="skill-cat-label">Professional</div>
+        <div class="skill-pills-row">
+          <span class="isp" data-skill="data-int">Data Integrity Controls</span>
+          <span class="isp" data-skill="stakeholder">Stakeholder Management</span>
+          <span class="isp" data-skill="process">Process Improvement</span>
+          <span class="isp" data-skill="change">Change Management</span>
+          <span class="isp" data-skill="exec-comm">Executive Communication</span>
+          <span class="isp" data-skill="atd">Attention to Detail</span>
+          <span class="isp" data-skill="crossfunc">Cross-functional Teams</span>
+        </div>
+      </div>
+      <div class="skill-detail" id="skill-detail">
+        <div class="sd-empty">
+          <div class="sd-icon">◎</div>
+          <div class="sd-hint">Select a skill to see how I've applied it</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+.skills-interactive{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.skill-cat-label{font-family:'JetBrains Mono',monospace;font-size:.55rem;color:var(--muted);letter-spacing:.15em;text-transform:uppercase;margin:18px 0 8px 0}
+.skill-cat-label:first-child{margin-top:0}
+.skill-pills-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:4px}
+.isp{font-size:.68rem;color:var(--muted);background:rgba(255,255,255,.025);border:1px solid var(--border);padding:5px 12px;border-radius:6px;cursor:pointer;transition:all .18s;user-select:none}
+.isp:hover{color:var(--blue-l);border-color:rgba(37,99,235,.35);background:rgba(37,99,235,.06)}
+.isp.active{color:#fff;background:var(--blue);border-color:var(--blue);box-shadow:0 0 14px rgba(37,99,235,.35)}
+.skill-detail{background:var(--s1);border:1px solid var(--border);border-radius:16px;padding:28px;min-height:320px;display:flex;flex-direction:column;justify-content:center;position:sticky;top:100px;transition:all .25s}
+.skill-detail.has-content{border-color:rgba(37,99,235,.3);background:var(--s2)}
+.sd-empty{text-align:center;color:var(--muted)}
+.sd-icon{font-size:2rem;margin-bottom:12px;opacity:.3}
+.sd-hint{font-size:.75rem;letter-spacing:.04em}
+.sd-skill-name{font-family:'Syne',sans-serif;font-weight:800;font-size:1.3rem;color:var(--text);margin-bottom:6px}
+.sd-cat{font-family:'JetBrains Mono',monospace;font-size:.58rem;color:var(--blue-l);letter-spacing:.1em;text-transform:uppercase;margin-bottom:18px}
+.sd-where{display:flex;flex-direction:column;gap:10px}
+.sd-item{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:14px 16px}
+.sd-item-co{font-size:.7rem;color:var(--blue-l);font-weight:600;margin-bottom:4px;display:flex;align-items:center;gap:6px}
+.sd-item-co::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--blue-l);flex-shrink:0}
+.sd-item-desc{font-size:.75rem;color:var(--muted);line-height:1.6}
+</style>
+
+<script id="skills-data">
+const SKILLS = {
+  "trade-rec":{name:"Trade Reconciliation",cat:"Finance & Markets",where:[{co:"BMO Financial Group",desc:"Built reporting infrastructure across 50+ finance deliverables with reconciliation controls during the SAP S/4HANA migration. Applied data validation checks ensuring accuracy across FX exposure reports."},{co:"Rem and Company",desc:"Built reconciliation trackers for small business clients maintaining zero-error records across every engagement."},{co:"ARBUS Society",desc:"Managed budgeting and financial reconciliation across 5+ events with zero discrepancy record."}]},
+  "fx":{name:"FX Exposure Analysis",cat:"Finance & Markets",where:[{co:"BMO Financial Group",desc:"Analyzed FX exposure across 5+ entities supporting senior leadership decision-making during global SAP S/4HANA transformation."}]},
+  "fin-model":{name:"Financial Modeling",cat:"Finance & Markets",where:[{co:"Havells India Ltd",desc:"Modeled ROI across 20+ SKUs directing ₹500K+ reallocation toward highest-return product lines — 8–12% margin uplift."},{co:"Rem and Company",desc:"Modeled 3 vendor proposals across cost, risk, and fit to support buy-vs-build recommendation — ~$200K in annual savings identified."},{co:"Global Brigades Panama",desc:"Built cash flow models for 10+ micro-entrepreneurs improving reporting accuracy by ~20%."}]},
+  "car":{name:"CAR/CAAR Methodology",cat:"Finance & Markets",where:[{co:"FOMO Index — Independent Research",desc:"Applied Cumulative Abnormal Return methodology across 21+ major North American market events (2004–2026) to quantify investor overreaction — the same framework used by Goldman Sachs and RBC Capital Markets in M&A event studies."}]},
+  "beh-fin":{name:"Behavioral Finance",cat:"Finance & Markets",where:[{co:"FOMO Index — Independent Research",desc:"Classified 7 cognitive biases (Loss Aversion, Herd Behaviour, FOMO, Anchoring, Availability Bias, Overconfidence, Recency Bias) using Kahneman & Tversky Prospect Theory and DeBondt & Thaler mean-reversion framework across 21+ historical market events."}]},
+  "variance":{name:"Variance Analysis",cat:"Finance & Markets",where:[{co:"Havells India Ltd",desc:"Benchmarked 10+ competitors on pricing, distribution, and market positioning; analyzed variance across demand, pricing, and competitive dynamics across 3 international markets."},{co:"Rem and Company",desc:"Analyzed pricing and profitability for 3+ businesses, uncovering structural revenue mix gaps and margin improvement opportunities."}]},
+  "risk":{name:"Risk Analysis",cat:"Finance & Markets",where:[{co:"Rem and Company",desc:"Modeled vendor proposals across cost, risk, and strategic fit to support buy-vs-build decisions for client engagements."},{co:"FOMO Index — Independent Research",desc:"Built confidence-weighted reversion probability signals showing historical mean-reversion rates and risk of behavioral overreaction for each market event."}]},
+  "cap-alloc":{name:"Capital Allocation",cat:"Finance & Markets",where:[{co:"Havells India Ltd",desc:"Directed ₹500K+ reallocation toward highest-return product lines based on ROI modeling across 20+ SKUs — 8–12% margin uplift achieved."}]},
+  "bloomberg":{name:"Bloomberg Terminal",cat:"Finance & Markets",where:[{co:"University of Waterloo",desc:"Trained on Bloomberg Terminal through University of Waterloo labs — familiar with equity analysis, market data navigation, and financial data extraction."}]},
+  "python":{name:"Python",cat:"Analytics & Technology",where:[{co:"FOMO Index — Independent Research",desc:"Built entire platform in Python — data pipeline using yfinance, CAR calculations using pandas, interactive visualizations using Plotly, deployed on Streamlit. Fully self-taught."},{co:"ECON 322 — Econometric Analysis",desc:"Applied Python for regression analysis, OLS estimation, hypothesis testing, and econometric model building."}]},
+  "excel":{name:"Advanced Excel",cat:"Analytics & Technology",where:[{co:"BMO Financial Group",desc:"Built reporting infrastructure across 50+ finance deliverables using advanced Excel functions during SAP S/4HANA transformation."},{co:"Rem and Company",desc:"Built Excel dashboards surfacing key performance metrics including pivot tables, scenario analysis, and financial modeling for client engagements."},{co:"Havells India Ltd",desc:"Built 5-source data reconciliation tracker using Excel consolidating pricing, sales, and inventory data."}]},
+  "sql":{name:"SQL",cat:"Analytics & Technology",where:[{co:"Skills & Coursework",desc:"Applied SQL for data querying, aggregation, and database management as part of analytics toolkit. Used in conjunction with Python and R for data analysis projects."}]},
+  "r":{name:"R",cat:"Analytics & Technology",where:[{co:"ECON 322 — Econometric Analysis",desc:"Used R for statistical analysis, OLS regression, hypothesis testing, and econometric modeling. Applied to real economic datasets for variance analysis and model interpretation."}]},
+  "powerbi":{name:"Power BI",cat:"Analytics & Technology",where:[{co:"BMO Financial Group",desc:"Built Power BI dashboards consolidating finance transformation data, supporting steering committee reporting and senior leadership visibility during SAP S/4HANA migration."}]},
+  "automate":{name:"Power Automate",cat:"Analytics & Technology",where:[{co:"BMO Financial Group",desc:"Built Power Automate workflows to streamline repetitive finance processes — including the Tax Spot flow — reducing manual effort and improving process efficiency across the Finance Transformation team."}]},
+  "sap":{name:"SAP S/4HANA",cat:"Analytics & Technology",where:[{co:"BMO Financial Group",desc:"Worked directly on a global SAP S/4HANA migration supporting 3,000+ end users. Maintained centralized project hub, ensured stakeholder alignment, and built change readiness infrastructure across interconnected finance workstreams."}]},
+  "streamlit":{name:"Streamlit",cat:"Analytics & Technology",where:[{co:"FOMO Index — Independent Research",desc:"Built and deployed the entire FOMO Index dashboard on Streamlit — publicly accessible at fomo-index.streamlit.app. Implemented multi-tab layout, interactive search, live stock data, and real-time FOMO score display."}]},
+  "plotly":{name:"Plotly",cat:"Analytics & Technology",where:[{co:"FOMO Index — Independent Research",desc:"Built all interactive visualizations using Plotly — including the FOMO gauge chart, CAR line charts with pre/post event color coding, and pattern match cards."}]},
+  "copilot":{name:"Microsoft Copilot",cat:"Analytics & Technology",where:[{co:"BMO Financial Group",desc:"Independently identified and implemented high-impact Microsoft Copilot use cases by diagnosing workflow bottlenecks with finance stakeholders. Built prompt frameworks and onboarding resources reducing manual effort by ~60%. Presented across 3 OCM sessions to 15+ stakeholders."}]},
+  "data-int":{name:"Data Integrity Controls",cat:"Professional",where:[{co:"BMO Financial Group",desc:"Applied data validation and reconciliation controls across 50+ finance deliverables ensuring accuracy during the SAP S/4HANA migration."},{co:"FOMO Index — Independent Research",desc:"Conducted full dataset audit identifying and resolving formula discrepancies across all 21+ historical events before deployment."}]},
+  "stakeholder":{name:"Stakeholder Management",cat:"Professional",where:[{co:"BMO Financial Group",desc:"Managed stakeholder alignment across finance, transformation, and Deloitte consulting teams. Presented in PMO Huddles attended by 50+ professionals and OCM sessions with 15+ stakeholders."},{co:"Rem and Company",desc:"Managed communications between consulting teams and client leadership, resolving execution bottlenecks and ensuring on-time delivery."}]},
+  "process":{name:"Process Improvement",cat:"Professional",where:[{co:"BMO Financial Group",desc:"Identified process inefficiencies through stakeholder interviews and built Copilot-enabled solutions reducing manual effort by ~60%."},{co:"Havells India Ltd",desc:"Designed 5-source data reconciliation tracker eliminating manual discrepancies and reducing reporting lag by 25%."}]},
+  "change":{name:"Change Management",cat:"Professional",where:[{co:"BMO Financial Group",desc:"Delivered OCM strategy across 3 sessions supporting enterprise AI adoption. Maintained change readiness infrastructure for 3,000+ end users during global SAP S/4HANA transformation."}]},
+  "exec-comm":{name:"Executive Communication",cat:"Professional",where:[{co:"BMO Financial Group",desc:"Selected to showcase Copilot enablement initiatives in PMO Huddles attended by 50+ senior finance and transformation professionals."},{co:"Havells India Ltd",desc:"Produced investment-grade competitive research and delivered recommendations incorporated into senior leadership go-to-market planning."}]},
+  "atd":{name:"Attention to Detail",cat:"Professional",where:[{co:"BMO Financial Group",desc:"Maintained zero-error reconciliation records across 50+ finance deliverables with data validation controls during high-stakes migration."},{co:"FOMO Index — Independent Research",desc:"Audited all 21+ data points identifying formula discrepancies and correcting the full dataset before public deployment."},{co:"ARBUS Society",desc:"Zero discrepancy record across 5+ events managing budgeting and financial reconciliation."}]},
+  "crossfunc":{name:"Cross-functional Teams",cat:"Professional",where:[{co:"BMO Financial Group",desc:"Collaborated across finance, transformation, IT, and Deloitte consulting teams during the global SAP S/4HANA migration."},{co:"Rem and Company",desc:"Led cross-functional consulting engagements coordinating between client leadership, technical teams, and strategy stakeholders."}]}
+};
+</script>
+
+<!-- ═══ PAGE 6: CONTACT ═══ -->
+<div class="div"></div>
+<div class="page" id="contact">
+  <div class="inner">
+    <div class="se">Contact</div>
+    <h2 class="st rv">Let's connect.</h2>
+    <div class="cg rv">
+      <div class="cp">
+        <p>I'm a second-year Finance student at Waterloo interested in <strong>capital markets</strong>, behavioral finance, and building things that actually work.</p>
+        <br>
+        <p>If you're a recruiter, a fellow finance student, or just curious about the FOMO Index — I'd love to hear from you.</p>
+      </div>
+      <div class="cl">
+        <a href="mailto:ggurasis@uwaterloo.ca" class="ca"><div class="ci">✉</div>ggurasis@uwaterloo.ca</a>
+        <a href="https://linkedin.com/in/gurasis-kaur-" target="_blank" class="ca"><div class="ci">in</div>linkedin.com/in/gurasis-kaur-</a>
+        <a href="https://github.com/gurasis-kaur" target="_blank" class="ca"><div class="ci">⌥</div>github.com/gurasis-kaur</a>
+        <a href="https://fomo-index-jhhixyfwhvhrk7vdcgrjcl.streamlit.app" target="_blank" class="ca"><div class="ci">📈</div>FOMO Index — Live Dashboard</a>
+      </div>
+    </div>
+  </div>
+  <footer>
+    <div class="ft">Gurasis Kaur · <em>Financial Economics & Business</em> · University of Waterloo · Class of 2029</div>
+    <div class="ft">Built from scratch · <em>2026</em></div>
+  </footer>
+</div>
+
+<script>
+// ── PARTICLE CANVAS ──
+const cv=document.getElementById('cv'),cx=cv.getContext('2d');
+function rs(){cv.width=window.innerWidth;cv.height=window.innerHeight}
+rs();window.addEventListener('resize',rs);
+class P{
+  constructor(){this.reset()}
+  reset(){this.x=Math.random()*cv.width;this.y=Math.random()*cv.height;this.r=Math.random()*.9+.2;this.vx=(Math.random()-.5)*.18;this.vy=(Math.random()-.5)*.18;this.a=Math.random()*.25+.04;this.col=Math.random()>.55?'#2563EB':'#7C3AED'}
+  tick(){this.x+=this.vx;this.y+=this.vy;if(this.x<0||this.x>cv.width||this.y<0||this.y>cv.height)this.reset()}
+  draw(){cx.beginPath();cx.arc(this.x,this.y,this.r,0,Math.PI*2);cx.fillStyle=this.col;cx.globalAlpha=this.a;cx.fill()}
+}
+const pts=Array.from({length:80},()=>new P());
+function loop(){
+  cx.clearRect(0,0,cv.width,cv.height);
+  pts.forEach((p,i)=>{
+    pts.slice(i+1).forEach(q=>{
+      const d=Math.hypot(p.x-q.x,p.y-q.y);
+      if(d<80){cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(q.x,q.y);cx.strokeStyle='#2563EB';cx.globalAlpha=(1-d/80)*.045;cx.lineWidth=.35;cx.stroke()}
+    });
+    p.tick();p.draw();
+  });
+  requestAnimationFrame(loop);
+}
+loop();
+
+// ── CANDLESTICK CHART ──
+const cc=document.getElementById('candles'),ccx=cc.getContext('2d');
+function rsC(){cc.width=window.innerWidth;cc.height=window.innerHeight}
+rsC();window.addEventListener('resize',rsC);
+let candles=[];
+function genCandle(x,prev){
+  const open=prev||400+Math.random()*200;
+  const close=open+(Math.random()-.48)*40;
+  const high=Math.max(open,close)+Math.random()*20;
+  const low=Math.min(open,close)-Math.random()*20;
+  return{x,open,close,high,low}
+}
+let cx2=0;
+for(let i=0;i<60;i++){const c=genCandle(cx2,i>0?candles[i-1].close:null);candles.push(c);cx2+=22}
+let offset=0;
+function drawCandles(){
+  ccx.clearRect(0,0,cc.width,cc.height);
+  const h=cc.height,w=cc.width;
+  const prices=candles.flatMap(c=>[c.high,c.low]);
+  const minP=Math.min(...prices),maxP=Math.max(...prices);
+  const scaleY=p=>h*.7-((p-minP)/(maxP-minP))*(h*.5)+h*.1;
+  offset=(offset+.3)%22;
+  candles.forEach((c,i)=>{
+    const x=(i*22)-offset+w*.1;
+    if(x<-30||x>w+30)return;
+    const up=c.close>=c.open;
+    const col=up?'rgba(0,201,122,0.6)':'rgba(244,63,94,0.6)';
+    ccx.strokeStyle=col;ccx.lineWidth=1;
+    ccx.beginPath();ccx.moveTo(x,scaleY(c.high));ccx.lineTo(x,scaleY(c.low));ccx.stroke();
+    const y1=scaleY(Math.max(c.open,c.close));
+    const y2=scaleY(Math.min(c.open,c.close));
+    ccx.fillStyle=col;
+    ccx.fillRect(x-4,y1,8,Math.max(y2-y1,1));
+  });
+  // add new candle
+  if(offset<.5){
+    const last=candles[candles.length-1];
+    candles.push(genCandle(candles[candles.length-1].x+22,last.close));
+    if(candles.length>80)candles.shift();
+  }
+  requestAnimationFrame(drawCandles);
+}
+drawCandles();
+
+// ── FLOATING NUMBERS ──
+const flContainer=document.getElementById('fl');
+const nums=['+2.4%','-0.8%','87.2','TSX','$297','+1.1%','CAR','VIX','0.73','-1.2%','SPY','FOMO','USD','GBP','+0.5%','BMO','3.8%','-2.1%','S&P','94.1'];
+function spawnFloat(){
+  const el=document.createElement('div');
+  el.className='fl';
+  el.textContent=nums[Math.floor(Math.random()*nums.length)];
+  el.style.left=Math.random()*100+'vw';
+  el.style.bottom='-20px';
+  el.style.color=Math.random()>.5?'rgba(37,99,235,0.4)':'rgba(124,58,237,0.35)';
+  const dur=8+Math.random()*12;
+  el.style.animationDuration=dur+'s';
+  el.style.animationDelay=Math.random()*2+'s';
+  flContainer.appendChild(el);
+  setTimeout(()=>el.remove(),(dur+2)*1000);
+}
+setInterval(spawnFloat,600);
+for(let i=0;i<15;i++)setTimeout(spawnFloat,i*200);
+
+// ── REVEAL ──
+const rvs=document.querySelectorAll('.rv');
+const obs=new IntersectionObserver(es=>{
+  es.forEach((e,i)=>{if(e.isIntersecting)setTimeout(()=>e.target.classList.add('on'),i*65)});
+},{threshold:.07});
+rvs.forEach(r=>obs.observe(r));
+
+// ── NAV ACTIVE ──
+const sections=document.querySelectorAll('.page[id]');
+const links=document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll',()=>{
+  let cur='';
+  sections.forEach(s=>{if(window.scrollY>=s.offsetTop-200)cur=s.id});
+  links.forEach(a=>{a.classList.toggle('active',a.getAttribute('href')==='#'+cur)});
+});
+</script>
+
+<script>
+(function(){
+  const pills = document.querySelectorAll('.isp');
+  const detail = document.getElementById('skill-detail');
+
+  pills.forEach(pill => {
+    pill.addEventListener('click', function() {
+      pills.forEach(p => p.classList.remove('active'));
+      this.classList.add('active');
+      const key = this.dataset.skill;
+      const skill = SKILLS[key];
+      if(!skill) return;
+      detail.classList.add('has-content');
+      let html = '<div class="sd-skill-name">' + skill.name + '</div>';
+      html += '<div class="sd-cat">' + skill.cat + '</div>';
+      html += '<div class="sd-where">';
+      skill.where.forEach(w => {
+        html += '<div class="sd-item">';
+        html += '<div class="sd-item-co">' + w.co + '</div>';
+        html += '<div class="sd-item-desc">' + w.desc + '</div>';
+        html += '</div>';
+      });
+      html += '</div>';
+      detail.innerHTML = html;
+    });
+  });
+})();
+</script>
+</body>
+</html>
